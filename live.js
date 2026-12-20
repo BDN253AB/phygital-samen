@@ -362,7 +362,7 @@ function begin() {                  // tijdens het spelen: opnieuw opbouwen vana
   run = { step: 0, nextT: t, t0: t, bars: [], times: [], build: null, hak: null }; strip = run.bars; state = 'speelt'; $('klaar').hidden = true; $('band').pause();
   do1('begin'); applyAll(0); recStart(t); INST.impact(master, t, .5); flash(t, 1);
 }
-let fresh = null; const snap = () => JSON.stringify(shapes, (k, v) => ['x', 'y', 'n', 'hl', 'spot', 'hz', 'skip', 'since', 'tune', 'mijn', 'eigen', 'v', 'gate', 'out'].includes(k) ? undefined : v), dirty = () => state !== 'stil' || snap() !== (fresh = fresh || snap()) || T.raw !== RAW0 || T.bpm !== DIRS[EERST].bpm;
+let fresh = null; const snap = () => JSON.stringify(shapes, (k, v) => ['x', 'y', 'n', 'hl', 'spot', 'hz', 'skip', 'since', 'tune', 'mijn', 'eigen', 'v', 'gate', 'out', 'duo'].includes(k) ? undefined : v), dirty = () => state !== 'stil' || snap() !== (fresh = fresh || snap()) || T.raw !== RAW0 || T.bpm !== DIRS[EERST].bpm;
 function restart() {                 // terug naar een schone machine; wat je al had gejamd blijft bewaard als laatste opname
   if (run) {
     const t = now(); endBuild(t, false); for (const k of ['drum', 'music', 'rev', 'dly']) { const x = master[k].gain; x.cancelScheduledValues(t); x.setTargetAtTime(0, t, .04); }
@@ -1074,7 +1074,7 @@ addEventListener('keyup', e => { const p = PADKEY[e.key.toLowerCase()]; if (p) l
 addEventListener('blur', () => { for (const k in pads) pads[k] = 0; if (K.ac) applyAll(); });
 $('hulp').onclick = () => { $('hulp').hidden = true; };
 let weg = 0; $('thuis').onclick = () => {      // tijdens een jam eerst een waarschuwing: pas bij de tweede tik ga je weg
-  const ga = () => { location.href = './#' + DIR_ORDER.join('+'); }; if (state !== 'speelt' || performance.now() < weg) return ga();
+  const ga = () => { location.href = 'kiezen.html#' + DIR_ORDER.join('+'); }; if (state !== 'speelt' || performance.now() < weg) return ga();
   weg = performance.now() + 2600; $('thuis').classList.add('pas'); setTimeout(() => $('thuis').classList.remove('pas'), 2600);
 };
 addEventListener('hashchange', () => location.reload());

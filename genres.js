@@ -136,8 +136,10 @@ const FAMILIE = { downtempo: 'beats', reggaeton: 'beats', drill: 'beats', afro: 
 // deze kleuren gebruikt de tekenaar van de lijnen zelf ook
 for (const p of ['terror', 'stilte']) for (const n in KLEUR[p]) if (!(n in BOUWER.kit.C)) BOUWER.kit.C[n] = KLEUR[p][n];
 
-const ALLE = Object.keys(FAMILIE), KEUZE = [];
+const ALLE = Object.keys(FAMILIE), KEUZE = [], REUS = document.documentElement.dataset.machine === 'reus';      // de reus heeft ze allemaal, zo door elkaar dat buren vloeken
+if (REUS) KEUZE.push('vilt', 'terror', 'arab', 'bounce', 'glas', 'downtempo', 'breakcore', 'afro', 'fase', 'schranz', 'reggaeton', 'hardstyle', 'groove', 'drill');
+else {
 for (const g of decodeURIComponent(location.hash.slice(1)).split(/[^a-z]+/)) if (FAMILIE[g] && !KEUZE.includes(g) && KEUZE.length < 3) KEUZE.push(g);
 while (KEUZE.length < 3) { const g = ALLE[Math.random() * ALLE.length | 0]; if (!KEUZE.includes(g)) KEUZE.push(g); }      // te weinig gekozen: het lot vult aan
-if (document.getElementById('cv')) history.replaceState(null, '', '#' + KEUZE.join('+'));
+history.replaceState(null, '', '#' + KEUZE.join('+')); }
 BOUWER.kit.DIR_ORDER.splice(0, 99, ...KEUZE);
